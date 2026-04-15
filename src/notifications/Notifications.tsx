@@ -33,7 +33,6 @@ const Notifications: React.FC = () => {
       })
       .catch((error) => {
         toast.error(error.response?.data?.error || "Something went wrong.");
-        console.error("Error fetching notifications:", error);
         setLoading(false);
       });
   }, []);

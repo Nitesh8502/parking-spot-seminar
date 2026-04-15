@@ -32,7 +32,7 @@ const TransactionHistory: React.FC = () => {
   ]);
 
   useEffect(() => {
-    axios.get("http://localhost:3001/api/transaction/get-transactions", {
+    axios.get("transaction/get-transactions", {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
@@ -42,7 +42,6 @@ const TransactionHistory: React.FC = () => {
         setLoading(false);
       })
       .catch((error) => {
-        console.error("Error fetching transactions:", error);
         setLoading(false);
       });
   }, []);

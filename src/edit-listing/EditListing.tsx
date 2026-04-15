@@ -120,7 +120,6 @@ const EditListing = () => {
                     toast.error('Unauthorized');
                 } else {
                     toast.error('Error updating listing');
-                    console.error('Error updating listing: ', error);
                 }
             });
         }

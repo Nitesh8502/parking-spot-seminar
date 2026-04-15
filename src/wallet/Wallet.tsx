@@ -6,8 +6,10 @@ import { BiMoneyWithdraw } from "react-icons/bi";
 import { MdRedeem } from "react-icons/md";
 import { FaWallet } from "react-icons/fa";
 import { loadStripe } from "@stripe/stripe-js";
-import { Elements } from "@stripe/react-stripe-js"
-const stripePublishableKey = loadStripe("pk_test_51SuHRSPxwtpAejVQf4DFK58kzhPnaJrGacP5GopTRHT5ImcXO0BzwKeOC4Bc7ECKKRC3H2dLb5XgsUxTGKNd8Jbm00L9jBXtlR");
+import { Elements } from "@stripe/react-stripe-js";
+import { config } from "../config";
+
+const stripePublishableKey = loadStripe(config.stripe.publishableKey);
 
 const Wallet = () => {
   return (

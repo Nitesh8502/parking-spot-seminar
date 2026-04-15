@@ -1,11 +1,9 @@
-import "./App.css";
 import Home from "./home-page/Home";
 import LoginPage from "./Auth/LoginPage";
 import RegistrationPage from "./Auth/Registration";
 import ForgetPasswordPage from "./Auth/ForgetPasswordPage";
 import ResetPasswordPage from "./Auth/ResetPasswordPage";
 import ProfilePage from "./Auth/ProfilePage";
-//import useAuthStore from "./stores/useAuthStore";
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import "react-calendar/dist/Calendar.css";
 import { ToastContainer } from "react-toastify";

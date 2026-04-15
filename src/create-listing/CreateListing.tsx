@@ -117,7 +117,6 @@ export const CreateListing = () => {
 					toast.error('Unauthorized');
 				} else {
 					toast.error('Error creating listing');
-					console.error('Error creating listing: ', error);
 				}
 			});
 		}

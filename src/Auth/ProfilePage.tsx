@@ -178,7 +178,6 @@ const ProfilePage: React.FC = () => {
       setIsEditing({ ...isEditing, [field]: false });
       toast.success(`${field} updated successfully!`);
     } catch (error) {
-      console.error("Error updating profile", error);
       toast.error(`An error occurred while updating ${field}.`);
     }
   };

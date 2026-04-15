@@ -43,7 +43,7 @@ const ManageBookings: React.FC = () => {
   const deleteBooking = async (bookingId: string) => {
     try {
       const response = await axios.delete(
-        `http://localhost:3001/api/manage-bookings/bookings/${bookingId}`,
+        `manage-bookings/bookings/${bookingId}`,
         {
           headers: {
             "Content-Type": "application/json",
@@ -58,7 +58,7 @@ const ManageBookings: React.FC = () => {
         prev.filter((booking) => booking._id !== bookingId)
       );
     } catch (error) {
-      console.error("There was a problem with canceling the booking:", error);
+      // Handle error silently
     }
   };
 
@@ -68,7 +68,7 @@ const ManageBookings: React.FC = () => {
       try {
         // Fetching bookings from the API.
         const response = await axios.get(
-          `http://localhost:3001/api/manage-bookings/bookings/user/${user_id}`
+          `manage-bookings/bookings/user/${user_id}`
         );
 
         let bookings: Booking[] = response.data;
@@ -77,7 +77,7 @@ const ManageBookings: React.FC = () => {
         const listingsWithNames = await Promise.all(
           bookings.map(async (booking) => {
             const listingResponse = await axios.post(
-              "http://localhost:3001/api/manage-listings/get",
+              "manage-listings/get",
               { listingId: booking.listingId },
               {
                 headers: {
@@ -114,7 +114,7 @@ const ManageBookings: React.FC = () => {
         setCurrentBookings(current);
         setPreviousBookings(previous);
       } catch (error) {
-        console.error("There was a problem with your fetch operation:", error);
+        setIsLoading(false);
       } finally {
         setIsLoading(false);
       }

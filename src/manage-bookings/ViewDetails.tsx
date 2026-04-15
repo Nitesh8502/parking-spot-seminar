@@ -71,7 +71,7 @@ const ViewDetails = () => {
 
         // Using axios for fetching listing details
         const response = await axios.post(
-          "http://localhost:3001/api/manage-listings/get",
+          "manage-listings/get",
           { listingId: booking.listingId },
           {
             headers: {
@@ -87,7 +87,7 @@ const ViewDetails = () => {
 
         // Using axios for fetching owner details
         const ownerResponse = await axios.get(
-          `http://localhost:3001/api/auth/getuser/${ownerId}`,
+          `auth/getuser/${ownerId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -97,8 +97,6 @@ const ViewDetails = () => {
 
         setOwnerDetails(ownerResponse.data.user);
       } catch (error) {
-        console.error("Failed to fetch booking details:", error);
-      } finally {
         setIsLoading(false);
       }
     };

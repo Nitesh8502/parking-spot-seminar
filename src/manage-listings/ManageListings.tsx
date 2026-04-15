@@ -173,7 +173,6 @@ const ManageListings = () => {
                                   text: "Failed to delete listing.",
                                   icon: "error",
                                 });
-                                console.log("Error deleting listing: ", error);
                               }
                             });
                         }

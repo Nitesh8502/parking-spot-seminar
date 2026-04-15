@@ -29,7 +29,7 @@ export const AccountCard = () => {
   // Used to fetch the wallet's balance
   useEffect(() => {
     axios
-      .get("http://localhost:3001/api/wallet/get-balance", {
+      .get("wallet/get-balance", {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -39,7 +39,7 @@ export const AccountCard = () => {
         setWalletBalance(response.data.balance);
       })
       .catch((error) => {
-        console.error("Error fetching wallet balance: ", error);
+        setWalletBalance(0);
       })
       .finally(() => {
         setIsLoading(false);
@@ -95,7 +95,7 @@ export const AccountCard = () => {
       }
 
       const response = await axios.post(
-        "http://localhost:3001/api/wallet/add-money",
+        "wallet/add-money",
         {
           amount: parseFloat(amount),
           paymentMethodId: paymentMethod.id,
@@ -131,7 +131,7 @@ export const AccountCard = () => {
     if (isValidNumber(amount)) {
       try {
         const response = await axios.post(
-          "http://localhost:3001/api/wallet/withdraw-money",
+          "wallet/withdraw-money",
           {
             amount: parseFloat(amount),
           },

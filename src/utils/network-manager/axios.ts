@@ -3,8 +3,9 @@
  * This file contains various utility functions for making API calls using axios
  */
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
+import { config } from "../../config";
 
-axios.defaults.baseURL = "http://localhost:3001/api";
+axios.defaults.baseURL = config.api.baseURL;
 
 axios.interceptors.request.use(
   (request) => {

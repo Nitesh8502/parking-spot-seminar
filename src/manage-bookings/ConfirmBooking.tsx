@@ -65,7 +65,7 @@ const ConfirmBooking: React.FC = () => {
     try {
       // API call to check user's wallet balance before proceeding with booking
       const balanceResponse = await axios.get(
-        "http://localhost:3001/api/wallet/get-balance",
+        "wallet/get-balance",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -89,43 +89,43 @@ const ConfirmBooking: React.FC = () => {
       // Findout the API URL and method based on whether booking is new or an edit
       // IF bookingId exists then update url else post url
       const url = booking._id
-        ? `http://localhost:3001/api/manage-bookings/bookings/${booking._id}`
-        : "http://localhost:3001/api/manage-bookings/add-booking";
+        ? `manage-bookings/bookings/${booking._id}`
+        : "manage-bookings/add-booking";
       const method = booking._id ? "PUT" : "POST";
 
       try {
-        const response = await fetch(url, {
-          method: method,
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            listingId: confirmBookingDetails.listingId,
-            seekerId: confirmBookingDetails.seekerId,
-            startDate: confirmBookingDetails.startDate,
-            endDate: confirmBookingDetails.endDate,
-            vehicleType: confirmBookingDetails.vehicleType,
-            specialRequests: confirmBookingDetails.specialRequests,
-            bookingPrice: confirmBookingDetails.bookingPrice,
-          }),
-        });
+        const requestData = {
+          listingId: confirmBookingDetails.listingId,
+          seekerId: confirmBookingDetails.seekerId,
+          startDate: confirmBookingDetails.startDate,
+          endDate: confirmBookingDetails.endDate,
+          vehicleType: confirmBookingDetails.vehicleType,
+          specialRequests: confirmBookingDetails.specialRequests,
+          bookingPrice: confirmBookingDetails.bookingPrice,
+        };
 
-        // Handle unsuccessful response
-        if (!response.ok) {
-          throw new Error("Failed to process booking");
-        }
+        const response = method === "PUT" 
+          ? await axios.put(url, requestData, {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+            })
+          : await axios.post(url, requestData, {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+            });
 
         // Show a success message
         toast.success("Booking successfully processed");
         navigate("/manage-bookings");
       } catch (error) {
-        console.error("Error processing booking:", error);
         toast.error("Error processing booking");
       }
     } catch (error) {
-      console.error("Error in getting balance:", error);
-      toast.error("Error  in getting balance");
+      toast.error("Error in getting balance");
     }
   };
 

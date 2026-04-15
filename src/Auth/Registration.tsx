@@ -82,7 +82,6 @@ const RegistrationPage: React.FC = () => {
       }
     } catch (error) {
       toast.dismiss(loadingToast);
-      console.error(error);
       toast.error("An error occurred during registration.");
     }
   };
