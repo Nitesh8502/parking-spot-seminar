@@ -1,18 +1,12 @@
 # CSCI 5709 Grp-09 (Project Proposal Web Application)
 
-* *Date Created*: 15 Feb 2024
-* *Last Modification Date*: 24 Feb 2024
-* *Assignment URL*: https://park-flex.netlify.app/
-* *Git URL*: https://git.cs.dal.ca/ketulp/csci-5709-grp-09
+* *Date Created*: 15 Feb 2026
+* *Last Modification Date*: 24 Feb 2026
+
 
 ## Authors
 
-- [Aditya Purohit](aditya.purohit@dal.ca)
-- [Ketul Patel](kt390621@dal.ca)
-- [Mann Patel](mn906219@dal.ca)
-- [Shubham Patel](shubham.v.patel@dal.ca)
-- [Jay Rana](jy834177@dal.ca)
-- [Neel Patel](nl914739@dal.ca)
+Nitesh Dotasara
 
 ## Built With
 
