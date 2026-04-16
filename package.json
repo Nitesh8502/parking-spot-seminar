@@ -24,7 +24,7 @@
     "react-leaflet": "^4.2.1",
     "react-loader-spinner": "^6.1.6",
     "react-router-dom": "^6.3.0",
-    "react-scripts": "5.0.1",
+    "react-scripts": "^0.0.0",
     "react-star-ratings": "^2.3.0",
     "react-toastify": "^10.0.4",
     "sweetalert2": "^11.10.6",
@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@eslint/css": "^1.1.0",
-    "@eslint/js": "^10.0.1",
+    "@eslint/js": "^9.0.0",
     "@eslint/json": "^1.2.0",
     "@eslint/markdown": "^8.0.1",
     "@testing-library/jest-dom": "^5.17.0",
