@@ -21,7 +21,7 @@ export function HostReviewSummaryCard(ownerDetails: Owner) {
               ? require(`../../assets/images/${ownerDetails.profilePic}`)
               : require(`../../assets/images/default-owner-pic.png`)
           }
-          alt="Spot Owner Image"
+          alt="Spot Owner"
         />
         <div className="font-medium">
           <p>

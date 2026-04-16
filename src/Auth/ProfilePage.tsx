@@ -184,9 +184,6 @@ const ProfilePage: React.FC = () => {
 
   // Fetches user profile data on component mount
   useEffect(() => {
-    const storedToken = localStorage.getItem("token");
-    const storedUser = localStorage.getItem("user");
-    const storedUserId = localStorage.getItem("userId");
 
     const fetchProfile = async () => {
       if (!token) {

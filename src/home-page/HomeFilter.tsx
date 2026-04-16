@@ -43,56 +43,79 @@ export const HomeFilter = ({
   const mapRef = useRef<Map | null>(null);
 
   useEffect(() => {
-    if (mapRef.current) {
-      mapRef.current.invalidateSize();
-    }
-    if (isFilterOpen) {
-      document.body.classList.add("modal-open");
-    } else {
-      document.body.classList.remove("modal-open");
-    }
-  }, [isFilterOpen]);
+  if (mapRef.current) {
+    mapRef.current.invalidateSize();
+  }
 
-  const fetchUserLocation = useCallback(() => {
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition((position) => {
-        setFilterState({
-          ...filterState,
-          currentLocation: new LatLng(
-            position.coords.latitude,
-            position.coords.longitude
-          ),
-        });
-      });
-    }
-  }, []);
+  if (isFilterOpen) {
+    document.body.classList.add("modal-open");
+  } else {
+    document.body.classList.remove("modal-open");
+  }
+
+  // ✅ Cleanup (important for avoiding bugs)
+  return () => {
+    document.body.classList.remove("modal-open");
+  };
+}, [isFilterOpen]);
+
+const fetchUserLocation = useCallback(() => {
+  if ("geolocation" in navigator) {
+    navigator.geolocation.getCurrentPosition((position) => {
+      setFilterState((prev) => ({
+        ...prev,
+        currentLocation: new LatLng(
+          position.coords.latitude,
+          position.coords.longitude
+        ),
+      }));
+    });
+  }
+}, []);
 
   useEffect(() => {
     fetchUserLocation();
   }, [fetchUserLocation]);
 
-  useEffect(() => {
-    if (mapRef?.current) {
-      mapRef.current?.on("click", (e) => {
-        setFilterState({
-          ...filterStateRef.current,
-          currentLocation: new LatLng(e.latlng.lat, e.latlng.lng),
-        });
-        mapRef.current?.flyTo(
-          e.latlng,
-          mapRef.current.getZoom() < MAP_ZOOM_LEVEL
-            ? MAP_ZOOM_LEVEL
-            : mapRef.current.getZoom()
-        );
-      });
-      mapRef.current?.flyTo(
-        filterState.currentLocation,
-        mapRef.current.getZoom() < MAP_ZOOM_LEVEL
-          ? MAP_ZOOM_LEVEL
-          : mapRef.current.getZoom()
-      );
-    }
-  }, [mapRef?.current]);
+ useEffect(() => {
+  if (!mapRef.current) return;
+
+  const map = mapRef.current;
+
+  const handleClick = (e : any) => {
+    const newLocation = new LatLng(e.latlng.lat, e.latlng.lng);
+
+    setFilterState((prev) => ({
+      ...prev,
+      currentLocation: newLocation,
+    }));
+
+    map.flyTo(
+      e.latlng,
+      map.getZoom() < MAP_ZOOM_LEVEL
+        ? MAP_ZOOM_LEVEL
+        : map.getZoom()
+    );
+  };
+
+  // ✅ attach event
+  map.on("click", handleClick);
+
+  // ✅ move map when location changes
+  if (filterState.currentLocation) {
+    map.flyTo(
+      filterState.currentLocation,
+      map.getZoom() < MAP_ZOOM_LEVEL
+        ? MAP_ZOOM_LEVEL
+        : map.getZoom()
+    );
+  }
+
+  // ✅ cleanup (VERY IMPORTANT)
+  return () => {
+    map.off("click", handleClick);
+  };
+}, [filterState.currentLocation]);
 
   return (
     <div

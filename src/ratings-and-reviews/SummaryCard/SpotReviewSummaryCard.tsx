@@ -25,7 +25,7 @@ export function SpotReviewSummaryCard(SpotDetails: SpotDetails) {
         <img
           src={`data:${SpotDetails.image.contentType};base64,${SpotDetails.image.data}`}
           className="max-w-36 max-h-22 rounded m-2 me-4 object-cover"
-          alt="Parking Spot Image"
+          alt="Parking Spot"
         />
         <div>
           <Link to={"/spot/" + SpotDetails._id}>

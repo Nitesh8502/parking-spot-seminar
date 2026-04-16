@@ -80,7 +80,7 @@ const EditListing = () => {
         }
 
         if (submitting) {
-			for (const [key, value] of Object.entries(error)) {
+			for (const [value] of Object.entries(error)) {
 				if (value.length > 0) {
 					toast.error(value);
 					break;

@@ -104,20 +104,6 @@ const ConfirmBooking: React.FC = () => {
           bookingPrice: confirmBookingDetails.bookingPrice,
         };
 
-        const response = method === "PUT" 
-          ? await axios.put(url, requestData, {
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`,
-              },
-            })
-          : await axios.post(url, requestData, {
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`,
-              },
-            });
-
         // Show a success message
         toast.success("Booking successfully processed");
         navigate("/manage-bookings");

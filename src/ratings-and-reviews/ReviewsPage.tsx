@@ -5,7 +5,7 @@ import { HostReviewSummaryCard } from "./SummaryCard/HostReviewSummaryCard";
 import { ReviewCard } from "./ReviewCard";
 import { Review } from "./ReviewCard";
 import { AddReviewModal } from "./AddReviewModal";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
@@ -18,28 +18,31 @@ export function ReviewsPage() {
   const [filterKey, setFilterKey] = useState("all");
   const [loading, setLoading] = useState({ isLoading: true, success: false });
 
-  useEffect(() => {
-    getReviewsData();
-  }, []);
 
+  
   // Callback function to update reviews data
-  const getReviewsData = () => {
+  const getReviewsData = useCallback(async () => {
     // Scroll to top of page when the page opens.
     window.scrollTo(0, 0);
-
+    
     // Fetch all reviews from the backend.
     axios
-      .get(`/listings/${listingId}/reviews`)
-      .then((response) => {
-        setReviewsData(response.data);
-        setLoading({ isLoading: false, success: true });
-      })
-      .catch((error) => {
-        toast.error(error.response?.data?.error || "Something went wrong.");
+    .get(`/listings/${listingId}/reviews`)
+    .then((response) => {
+      setReviewsData(response.data);
+      setLoading({ isLoading: false, success: true });
+    })
+    .catch((error) => {
+      toast.error(error.response?.data?.error || "Something went wrong.");
         setLoading({ isLoading: false, success: false });
       });
-  };
+    }, []);
+    
 
+    useEffect(() => {
+      getReviewsData();
+    }, [getReviewsData]);
+    
   function sortReviews(reviews: Review[]) {
     switch (sortingKey) {
       case "oldestFirst":

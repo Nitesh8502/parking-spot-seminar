@@ -6,8 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MapContainer, Marker, TileLayer } from "react-leaflet";
 import { Icon, Map, LatLng } from "leaflet";
+import "leaflet/dist/leaflet.css";
 import "./style.css";
-import 'leaflet/dist/leaflet.css';
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -76,7 +76,7 @@ export const CreateListing = () => {
 		}
 
 		if (submitting) {
-			for (const [key, value] of Object.entries(error)) {
+			for (const [value] of Object.entries(error)) {
 				if (value.length > 0) {
 					toast.error(value);
 					break;

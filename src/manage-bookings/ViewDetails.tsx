@@ -53,10 +53,6 @@ const ViewDetails = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   // Extracting user and token from the authentication store.
-  const { user, userId } = useAuthStore((state) => ({
-    user: state.user,
-    userId: state.userId,
-  }));
   const token = useAuthStore((state) => state.token);
 
   useEffect(() => {

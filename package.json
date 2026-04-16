@@ -57,6 +57,10 @@
     ]
   },
   "devDependencies": {
+    "@eslint/css": "^1.1.0",
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^1.2.0",
+    "@eslint/markdown": "^8.0.1",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
@@ -67,6 +71,11 @@
     "@types/react-dom": "^18.2.18",
     "@types/react-router-dom": "^5.3.3",
     "@types/react-star-ratings": "^2.3.3",
-    "tailwindcss": "^3.4.1"
+    "eslint": "^8.57.1",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.5.0",
+    "jiti": "^2.6.1",
+    "tailwindcss": "^3.4.1",
+    "typescript-eslint": "^8.58.2"
   }
 }

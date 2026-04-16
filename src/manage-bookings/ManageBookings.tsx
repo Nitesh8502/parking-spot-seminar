@@ -32,7 +32,7 @@ const ManageBookings: React.FC = () => {
   const [currentBookings, setCurrentBookings] = useState<Booking[]>([]);
   const [previousBookings, setPreviousBookings] = useState<Booking[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const { user, userId } = useAuthStore((state) => ({
+  const { userId } = useAuthStore((state) => ({
     user: state.user,
     userId: state.userId,
   }));
@@ -42,14 +42,6 @@ const ManageBookings: React.FC = () => {
   // Function to handle the deletion of a booking.
   const deleteBooking = async (bookingId: string) => {
     try {
-      const response = await axios.delete(
-        `manage-bookings/bookings/${bookingId}`,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
 
       setCurrentBookings((current) =>
         current.filter((booking) => booking._id !== bookingId)
@@ -129,7 +121,7 @@ const ManageBookings: React.FC = () => {
 
   // Render view/manage booking page, shows current bookings
   return (
-    <>
+    <div>
       <div className='container mx-auto pt-12 pb-10'>
         <h1 className='text-3xl font-bold text-gray-800 text-center'>
           Current Bookings
@@ -191,7 +183,7 @@ const ManageBookings: React.FC = () => {
         <p className='text-center'>No current bookings available.</p>
       )}
       <PreviousBookings data={previousBookings} />
-    </>
+    </div>
   );
 };
 
