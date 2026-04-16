@@ -1,4 +1,4 @@
-/* Author: Shubham Patel */
+
 
 // This component is responsible for creating a listing. 
 
