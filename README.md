@@ -457,13 +457,13 @@ To run this React app locally:
 1. Clone the repository
 2. Run `npm install` to install dependencies
 3. Run `npm start` to start the development server
-4. Open http://localhost:3000 to view the app
+4. Open https://parking-spot-frontend.vercel.app/ to view the app
 
 ## Deployment
 
 We mirrored project code from Gitlab to Github, and setup a Netlify to deploy from Github. With every commit on main branch Netlify automatically deploys the application. We configured build settings on Netlify to name our application and provide build command.
 
-- [Netlify](https://www.netlify.com/) - platform on which application deployed
+- [Vercel](https://www.vercel.com/) - platform on which application deployed
 - [Github](https://github.com/) - platform where source code resides
 
 
